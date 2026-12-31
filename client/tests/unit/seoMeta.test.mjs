@@ -5,6 +5,8 @@ import { allSeoPages } from "../../src/lib/seo-pages.ts";
 import { QUESTION_COUNT } from "../../src/lib/quiz/quizConfig.ts";
 
 const GUIDE_FAQ_PATHS = [
+  "/career-quiz-for-13-year-olds",
+  "/career-quiz-for-high-school-students",
   "/career-quiz-for-teens",
   "/careers/creator-careers-quiz",
   "/careers/trades-career-quiz",
@@ -21,7 +23,7 @@ test("public titles stay within 60 characters and descriptions within 160", () =
   const quiz = publicPages.find((page) => page.path === "/quiz");
   assert.ok(home && quiz);
   assert.ok(home.title.includes("Career Quiz"));
-  assert.ok(home.title.includes("What Career Fits"));
+  assert.equal(home.title, "Free Career Quiz: What Career Is Right for Me?");
   assert.ok(quiz.title.includes("Career Quiz"));
   assert.ok(quiz.title.includes("No Sign-Up"));
   assert.ok(home.description.includes(`${QUESTION_COUNT}-question career quiz`));

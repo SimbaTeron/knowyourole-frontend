@@ -3617,7 +3617,7 @@ function Page1FullPortrait({ type, bigFive, disc, mbtiType, primaryDisc, rawScor
           <div style={{ width: 42, height: 42, borderRadius: 15, display: "grid", placeItems: "center", background: "rgba(255,255,255,0.07)", border: `1px solid ${C.glassBorder}`, fontSize: 20 }}>✉️</div>
         </div>
         <p style={{ margin: "0 0 12px", fontSize: 11, lineHeight: 1.5, color: C.textMuted }}>
-          To send or queue this summary, we store your email, session/result identifiers, visible summary fields, your consent, and delivery status. This form does not enroll you in marketing; raw answers are not included in the email-request record.
+          If email delivery is available, we store your email, session/result identifiers, visible summary fields, your consent, and delivery status so we can send this summary. If delivery is not available, we do not save the email. This form does not enroll you in marketing; raw answers are not included in the email-request record.
         </p>
         <form onSubmit={handleEmailLeadSubmit} style={{ display: "grid", gap: 9 }}>
           <input

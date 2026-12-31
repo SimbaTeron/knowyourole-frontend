@@ -3,6 +3,7 @@
 import { RESULT_FIT_PRIVACY_SENTENCE } from "@/lib/feedback/resultFitCopy";
 import { SCALE_FEEDBACK_PRIVACY_SENTENCE } from "@/lib/feedback/scaleFeedback";
 import { ANONYMOUS_RESULT_RETENTION_DAYS, DELETION_ON_REQUEST_DAYS } from "@/lib/privacy/retentionPolicy";
+import { ACCOUNT_RETENTION_SENTENCE, RESULT_EMAIL_SENTENCE, STORED_EMAIL_SENTENCE } from "@/lib/privacy/publicPrivacyCopy";
 import { AppHeader } from "@/components/layout/AppHeader";
 import { COOKIE_PREFERENCES_EVENT } from "@/components/CookieConsentBanner";
 import { AppFooter } from "@/components/layout/AppFooter";
@@ -21,7 +22,7 @@ export default function Privacy() {
       <AppHeader />
       <main className="workday-simple-wrap max-w-2xl px-6 py-32">
         <h1 className="text-3xl font-display font-bold mb-2" data-testid="text-privacy-title">Privacy Policy</h1>
-        <p className="text-sm text-warm-gray/50 dark:text-[#64748B] mb-8">Last reviewed: October 22, 2026</p>
+        <p className="text-sm text-warm-gray/50 dark:text-[#64748B] mb-8">Last reviewed: December 31, 2026</p>
 
         <div className="p-4 rounded-xl bg-terracotta/5 dark:bg-[#A78BFA]/5 border border-terracotta/10 dark:border-[#A78BFA]/15 mb-8" data-testid="section-data-promise">
           <h2 className={headingClass}>Plain-English summary</h2>
@@ -29,7 +30,7 @@ export default function Privacy() {
             What Career Fits saves quiz completions so your result can be generated and recovered. We do not sell quiz results. Google Analytics runs only after consent. Vercel Web Analytics counts page visits without cookies or identifiers. Advertising technology is not active today.
           </p>
           <p className="mt-2 text-sm leading-relaxed text-warm-gray/80 dark:text-[#94A3B8]">
-            Schools, parents and students: see <a href="/student-data" className="text-terracotta dark:text-[#A78BFA] underline">Student data and privacy</a> for what we store, how long we keep it, and how to ask for deletion. Quiz results not linked to an account are deleted automatically after {ANONYMOUS_RESULT_RETENTION_DAYS} days. A deletion request is completed within {DELETION_ON_REQUEST_DAYS} days.
+            Schools, parents and students: see <a href="/student-data" className="text-terracotta dark:text-[#A78BFA] underline">Student data and privacy</a> for what we store, how long we keep it, and how to ask for deletion. Quiz results not linked to an account are deleted automatically after {ANONYMOUS_RESULT_RETENTION_DAYS} days. {ACCOUNT_RETENTION_SENTENCE} A deletion request is completed within {DELETION_ON_REQUEST_DAYS} days.
           </p>
         </div>
 
@@ -44,9 +45,9 @@ export default function Privacy() {
           <section className={sectionClass}>
             <h2 className={headingClass}>Information we collect</h2>
             <ul className={listClass}>
-              <li>Quiz answers, score outputs, result pages viewed, and result identifiers. These are saved on our servers with no name or account attached, so we can show and recover your result. We never sell quiz results.</li>
+              <li>Quiz answers, score outputs, result pages viewed, and result identifiers. These are saved on our servers so we can show and recover your result. The quiz does not ask for your name. Most results are saved without an account. We never sell quiz results.</li>
               <li>Age tier selection so quiz copy and experience can be age-appropriate.</li>
-              <li>Email address, selected result-summary fields, consent, and delivery status when you explicitly request that a result summary be emailed.</li>
+              <li>If result-email delivery is available and you ask us to send a summary, we store the email address, selected result-summary fields, consent, and delivery status. Right now delivery is not available, so using the form does not save an email address.</li>
               <li>Feedback you submit voluntarily.</li>
               <li>{RESULT_FIT_PRIVACY_SENTENCE}</li>
               <li>{SCALE_FEEDBACK_PRIVACY_SENTENCE}</li>
@@ -59,7 +60,7 @@ export default function Privacy() {
             <h2 className={headingClass}>How we use information</h2>
             <ul className={listClass}>
               <li>Generate and save your personality profile and career-fit recommendations.</li>
-              <li>Send a requested result summary when delivery is available and you explicitly opt in to that one-time request.</li>
+              <li>Send a requested result summary only when delivery is available and you explicitly opt in to that one-time request.</li>
               <li>Maintain and improve quiz quality, accessibility, and product usability.</li>
               <li>Monitor site performance, abuse prevention, and basic security.</li>
               <li>Measure aggregate usage, such as quiz starts, completions, page views, and share clicks, with Google Analytics only when analytics consent is enabled. Vercel Web Analytics counts page visits without cookies or identifiers.</li>
@@ -105,12 +106,14 @@ export default function Privacy() {
 
           <section className={sectionClass}>
             <h2 className={headingClass}>Requested result email</h2>
+            <p>{RESULT_EMAIL_SENTENCE}</p>
             <p>
-              If you choose “Email this result,” What Career Fits stores your email address, result/session identifiers, the visible summary fields needed for the email (such as the MBTI-style pattern, DISC-style result, and primary role title), your explicit request to send the summary, and delivery status. Raw quiz answers are not included in the email-request record or the emailed summary.
+              If delivery is available and you choose “Email this result,” What Career Fits stores your email address, result/session identifiers, the visible summary fields needed for the email (such as the MBTI-style pattern, DISC-style result, and primary role title), your explicit request to send the summary, and delivery status. Raw quiz answers are not included in the email-request record or the emailed summary.
             </p>
             <p>
-              This is a one-time result-delivery request, not marketing enrollment. Marketing consent is off by default and is not collected by this form. If result-email delivery is unavailable, the form tells you to use the existing PDF or sharing options instead of silently treating an email request as delivered.
+              This is a one-time result-delivery request, not marketing enrollment. The form does not sign you up for updates. If result-email delivery is unavailable, the form tells you to use the PDF or sharing options instead, and we do not save the email.
             </p>
+            <p>{STORED_EMAIL_SENTENCE}</p>
           </section>
 
           <section className={sectionClass}>

@@ -1,15 +1,19 @@
 import { RESULT_FIT_STUDENT_DATA_SENTENCE } from "@/lib/feedback/resultFitCopy";
+import { audienceGuidePages } from "@/lib/audienceGuidePages";
 import { QUESTION_COUNT } from "@/lib/quiz/quizConfig";
 import type { SeoFaq, SeoPage } from "@/lib/seo-pages";
 
 /** Visible and schema date for these guides. Bump when the copy changes. */
-export const GUIDE_UPDATED = "2026-10-22";
-export const GUIDE_UPDATED_LABEL = "October 22, 2026";
+export const GUIDE_UPDATED = "2026-12-31";
+export const GUIDE_UPDATED_LABEL = "December 31, 2026";
 
 export type GuideSection = {
   heading: string;
   paragraphs: string[];
   bullets?: string[];
+  steps?: { name: string; detail: string }[];
+  checklist?: string[];
+  table?: { headers: string[]; rows: string[][] };
 };
 
 export type GuideLesson = {
@@ -110,7 +114,7 @@ const trades: GuidePage = {
       heading: "Take the work style quiz",
       paragraphs: [
         `Use the free quiz as one input. Answer for how you usually work, not for the person you wish you were. Then compare the result with a real conversation or a class. [Take the free quiz](/quiz).`,
-        "If creative work is the other path you are weighing, read the [creator careers quiz](/careers/creator-careers-quiz). Teens can start with the [career quiz for teens](/career-quiz-for-teens).",
+        "If creative work is the other path you are weighing, read the [creator careers quiz](/careers/creator-careers-quiz). Teens can start with the [career quiz for teens](/career-quiz-for-teens). High school students can also read the [career quiz for high school students](/career-quiz-for-high-school-students).",
       ],
     },
   ],
@@ -134,8 +138,10 @@ const trades: GuidePage = {
   ],
   related: [
     "/quiz",
+    "/",
     "/careers/creator-careers-quiz",
     "/career-quiz-for-teens",
+    "/career-quiz-for-high-school-students",
     "/methodology",
     "/careers",
   ],
@@ -217,7 +223,7 @@ const creators: GuidePage = {
       heading: "Try the quiz",
       paragraphs: [
         `Take the free ${quizCount}-question work-style quiz and read the result as a starting point. [Take the free quiz](/quiz). Then make one small thing this month and notice whether you want to do it again.`,
-        "Teens can also read the [career quiz for teens](/career-quiz-for-teens). If you are comparing creative work with a hands-on trade, read the [trades career quiz](/careers/trades-career-quiz).",
+        "Teens can also read the [career quiz for teens](/career-quiz-for-teens). High school students can read the [career quiz for high school students](/career-quiz-for-high-school-students). If you are comparing creative work with a hands-on trade, read the [trades career quiz](/careers/trades-career-quiz).",
       ],
     },
   ],
@@ -241,7 +247,9 @@ const creators: GuidePage = {
   ],
   related: [
     "/quiz",
+    "/",
     "/career-quiz-for-teens",
+    "/career-quiz-for-high-school-students",
     "/careers/trades-career-quiz",
     "/personality-quiz-for-students",
     "/for-counselors",
@@ -287,8 +295,8 @@ const teens: GuidePage = {
     {
       heading: "Middle school vs high school: what changes",
       paragraphs: [
-        "In middle school, the useful question is what kind of activities you want more of. Clubs, electives, and helping at home are enough data. You are not behind if you do not have a career.",
-        "In high school, the menu gets wider: career and technical classes, community college, a first job, a portfolio, or college majors. The quiz still does not pick among them. It can help you choose which conversation to have this semester.",
+        "In middle school, the useful question is what kind of activities you want more of. Clubs, electives, and helping at home are enough data. You are not behind if you do not have a career. For that stage, read the [career quiz for 13 year olds and middle school](/career-quiz-for-13-year-olds).",
+        "In high school, the menu gets wider: career and technical classes, community college, a first job, a portfolio, or college majors. The quiz still does not pick among them. It can help you choose which conversation to have this semester. For that stage, read the [career quiz for high school students](/career-quiz-for-high-school-students).",
       ],
     },
     {
@@ -326,6 +334,9 @@ const teens: GuidePage = {
   ],
   related: [
     "/quiz",
+    "/",
+    "/career-quiz-for-13-year-olds",
+    "/career-quiz-for-high-school-students",
     "/personality-quiz-for-students",
     "/for-parents",
     "/for-counselors",
@@ -366,7 +377,7 @@ const parents: GuidePage = {
       heading: "Under-13s and school use",
       paragraphs: [
         "If your child is under 13, they should not provide an email address or other personal information unless you agree. We do not knowingly collect personal information from children under 13 without appropriate consent. If you believe a child under 13 did so, contact us and we will review the deletion request.",
-        "A school may use the quiz as a class activity. Students still do not need an account. Your school's own rules apply. Read [for schools](/for-schools) and, if you advise a counselor, [for counselors](/for-counselors).",
+        "A school may use the quiz as a class activity. Students still do not need an account. Your school's own rules apply. Read [for schools](/for-schools) and, if you advise a counselor, [for counselors](/for-counselors). Younger students can use the [middle school career quiz](/career-quiz-for-13-year-olds).",
       ],
     },
     {
@@ -386,7 +397,7 @@ const parents: GuidePage = {
       heading: "Trades, college, creative work: keeping options open",
       paragraphs: [
         "A useful result leaves more than one door open. Hands-on trades, college majors, and creative work can all be worth a look. None of them is a consolation prize.",
-        "If your teen is curious about fixing and building, read the [trades career quiz](/careers/trades-career-quiz). If they are curious about art, video, music, or design, read the [creator careers quiz](/careers/creator-careers-quiz). They can [take the quiz](/quiz) themselves when they are ready.",
+        "If your teen is curious about fixing and building, read the [trades career quiz](/careers/trades-career-quiz). If they are curious about art, video, music, or design, read the [creator careers quiz](/careers/creator-careers-quiz). High school students can also read the [high school career quiz](/career-quiz-for-high-school-students). They can [take the quiz](/quiz) themselves when they are ready.",
       ],
     },
   ],
@@ -401,14 +412,14 @@ const parents: GuidePage = {
     },
     {
       q: "Does my teen have to give an email?",
-      a: "No. Email is only used if someone later asks to have a result summary sent. The quiz itself does not require it.",
+      a: "No. The quiz does not ask for an email. The results page has an optional email form, and result-email delivery is not available right now. Students under 13 should not enter an email address.",
     },
     {
       q: "How do I ask you to delete something?",
       a: "Email info@whatcareerfits.com, as the privacy page describes. We may need to verify the request.",
     },
   ],
-  related: ["/quiz", "/privacy", "/career-quiz-for-teens", "/for-counselors", "/for-schools", "/methodology"],
+  related: ["/quiz", "/", "/privacy", "/career-quiz-for-teens", "/career-quiz-for-13-year-olds", "/career-quiz-for-high-school-students", "/for-counselors", "/for-schools", "/methodology"],
   lastModified: GUIDE_UPDATED,
 };
 
@@ -452,7 +463,7 @@ const counselors: GuidePage = {
     {
       heading: "Discussion prompts by grade band (grades 7–8 and grades 9–12)",
       paragraphs: [
-        "Use the younger prompts when the goal is activities and electives. Use the older prompts when students are comparing classes, jobs, and training paths. Do not push either group to lock in a career.",
+        "Use the younger prompts when the goal is activities and electives. Use the older prompts when students are comparing classes, jobs, and training paths. Do not push either group to lock in a career. Share the [career quiz for 13 year olds](/career-quiz-for-13-year-olds) with grades 7–8 and the [career quiz for high school students](/career-quiz-for-high-school-students) with grades 9–12.",
       ],
     },
     {
@@ -537,11 +548,11 @@ const counselors: GuidePage = {
       a: "On the privacy policy. The for-schools page covers school and network questions. Your district's rules still apply.",
     },
   ],
-  related: ["/for-schools", "/quiz", "/privacy", "/for-parents", "/career-quiz-for-teens", "/methodology"],
+  related: ["/for-schools", "/quiz", "/", "/privacy", "/for-parents", "/career-quiz-for-teens", "/career-quiz-for-13-year-olds", "/career-quiz-for-high-school-students", "/methodology"],
   lastModified: GUIDE_UPDATED,
 };
 
-export const guidePages: GuidePage[] = [trades, creators, teens, parents, counselors];
+export const guidePages: GuidePage[] = [trades, creators, teens, parents, counselors, ...audienceGuidePages];
 
 export function getGuidePage(path: string): GuidePage {
   const page = guidePages.find((item) => item.path === path);
