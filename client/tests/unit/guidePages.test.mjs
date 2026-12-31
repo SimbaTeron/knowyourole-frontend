@@ -25,9 +25,17 @@ const expected = [
     path: "/for-counselors",
     heading: "Printable lesson kit",
   },
+  {
+    path: "/career-quiz-for-high-school-students",
+    heading: "What to try in each year of high school",
+  },
+  {
+    path: "/career-quiz-for-13-year-olds",
+    heading: "Six steps to find something to try",
+  },
 ];
 
-test("five guide pages are public, dated, and linked to the quiz", () => {
+test("guide pages are public, dated, and linked to the quiz", () => {
   assert.equal(new Set(guidePages.map((page) => page.path)).size, guidePages.length);
   for (const item of expected) {
     const guide = getGuidePage(item.path);
@@ -42,6 +50,16 @@ test("five guide pages are public, dated, and linked to the quiz", () => {
     assert.ok(guide.sections.some((section) => section.heading === item.heading));
     assert.ok(guide.related.includes("/quiz"));
     assert.equal(guide.lastModified, GUIDE_UPDATED);
+  }
+});
+
+test("audience guides link back to the free career quiz homepage", () => {
+  for (const path of ["/career-quiz-for-high-school-students", "/career-quiz-for-13-year-olds"]) {
+    const guide = getGuidePage(path);
+    const text = JSON.stringify(guide);
+    assert.equal(guide.related.includes("/"), true, path);
+    assert.match(text, /\[free career quiz\]\(\/\)/);
+    assert.equal(/15 minutes|about 15/i.test(text), false, path);
   }
 });
 

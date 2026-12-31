@@ -7,13 +7,17 @@ import { QUESTION_COUNT } from "@/lib/quiz/quizConfig";
 import { absoluteUrl, breadcrumbJsonLd, ogImagePath, SITE_URL } from "@/lib/seo";
 
 const RELATED_LABELS: Record<string, string> = {
+  "/": "Free career quiz",
   "/quiz": "Take the free quiz",
   "/methodology": "How the quiz works",
   "/privacy": "What we store",
+  "/student-data": "Student data and privacy",
   "/for-schools": "For schools",
   "/for-parents": "For parents",
   "/for-counselors": "For counselors",
   "/career-quiz-for-teens": "Career quiz for teens",
+  "/career-quiz-for-high-school-students": "Career quiz for high school students",
+  "/career-quiz-for-13-year-olds": "Career quiz for 13 year olds",
   "/careers/trades-career-quiz": "Trades career quiz",
   "/careers/creator-careers-quiz": "Creator careers quiz",
   "/personality-quiz-for-students": "Personality quiz for students",
@@ -31,10 +35,12 @@ function jsonScript(id: string, data: unknown) {
 }
 
 function RichText({ text }: { text: string }) {
-  const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g);
+  const parts = text.split(/(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*)/g);
   return (
     <>
       {parts.map((part, index) => {
+        const bold = /^\*\*([^*]+)\*\*$/.exec(part);
+        if (bold) return <strong key={index}>{bold[1]}</strong>;
         const match = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part);
         if (!match) return <span key={index}>{part}</span>;
         const [, label, href] = match;
@@ -45,7 +51,7 @@ function RichText({ text }: { text: string }) {
             </Link>
           );
         }
-        if (href.startsWith("mailto:")) {
+        if (href.startsWith("mailto:") || href.startsWith("https://")) {
           return (
             <a key={index} href={href}>
               {label}
@@ -100,6 +106,12 @@ export function GuidePageView({ page }: { page: GuidePage }) {
         .guide-kit ol, .guide-kit ul { margin: 8px 0 0; padding-left: 1.2rem; }
         .guide-kit li { margin: 6px 0; color: #28475d; font: 600 14px/1.5 "IBM Plex Sans", "IBM Plex Sans Fallback", sans-serif; }
         .guide-print { margin-top: 12px; min-height: 44px; padding: 0 16px; border: 0; background: #12263a; color: #f8f3e8; font: 800 13px/1 "IBM Plex Sans", "IBM Plex Sans Fallback", sans-serif; cursor: pointer; }
+        .guide-table-wrap { overflow-x: auto; margin-top: 14px; }
+        .guide-table { width: 100%; border-collapse: collapse; background: #fffdf8; }
+        .guide-table th, .guide-table td { border: 1px solid rgba(18,38,58,.16); padding: 10px 12px; text-align: left; vertical-align: top; color: #28475d; font: 600 14px/1.45 "IBM Plex Sans", "IBM Plex Sans Fallback", sans-serif; }
+        .guide-table th { color: #12263a; font-weight: 800; background: #f8f3e8; }
+        .guide-steps, .guide-checklist { margin: 12px 0 0; padding-left: 1.2rem; }
+        .guide-steps li, .guide-checklist li { margin: 8px 0; color: #28475d; font: 600 15px/1.5 "IBM Plex Sans", "IBM Plex Sans Fallback", sans-serif; }
         @media print {
           .workday-header, .workday-footer, .guide-aside, .no-print { display: none !important; }
           .guide-page { background: #fff !important; }
@@ -164,7 +176,50 @@ export function GuidePageView({ page }: { page: GuidePage }) {
               {section.bullets?.length ? (
                 <ul>
                   {section.bullets.map((bullet) => (
-                    <li key={bullet}>{bullet}</li>
+                    <li key={bullet}>
+                      <RichText text={bullet} />
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+              {section.steps?.length ? (
+                <ol className="guide-steps">
+                  {section.steps.map((step) => (
+                    <li key={step.name}>
+                      <strong>{step.name} </strong>
+                      <RichText text={step.detail} />
+                    </li>
+                  ))}
+                </ol>
+              ) : null}
+              {section.table ? (
+                <div className="guide-table-wrap">
+                  <table className="guide-table">
+                    <thead>
+                      <tr>
+                        {section.table.headers.map((header) => (
+                          <th key={header}>{header}</th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {section.table.rows.map((row) => (
+                        <tr key={row.join("|")}>
+                          {row.map((cell) => (
+                            <td key={cell}>
+                              <RichText text={cell} />
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : null}
+              {section.checklist?.length ? (
+                <ul className="guide-checklist">
+                  {section.checklist.map((item) => (
+                    <li key={item}>{item}</li>
                   ))}
                 </ul>
               ) : null}

@@ -37,7 +37,7 @@ const quizFaqs = [
   },
   {
     q: "Do I need an account to take the career quiz?",
-    a: "No. You can finish without an account and without your name. Your result is saved with a random session ID and deleted automatically after 30 days.",
+    a: "No. You can finish without an account and without your name. Your result is saved with a random session ID. Results not linked to an account are deleted automatically after 30 days.",
   },
   {
     q: "Is this quiz a test I can fail, or a diagnosis?",

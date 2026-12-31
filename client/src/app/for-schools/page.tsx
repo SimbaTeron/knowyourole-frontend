@@ -23,7 +23,7 @@ export default function ForSchoolsPage() {
         <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#a3402b]">For schools, counselors & educators</p>
         <h1 className="mt-4 max-w-4xl font-display text-4xl font-bold leading-[0.98] tracking-[-0.05em] sm:text-6xl">A short, structured way to start a better student conversation.</h1>
         <p className="mt-6 max-w-3xl text-lg leading-relaxed text-[#405f72] sm:text-xl">
-          What Career Fits is a free career-exploration tool. In about 15 minutes, students answer {QUESTION_COUNT} fixed questions and receive practical language they can discuss with a counselor, teacher, parent, or caregiver.
+          What Career Fits is a free career-exploration tool. Students answer {QUESTION_COUNT} fixed questions, with no timer, and receive practical language they can discuss with a counselor, teacher, parent, or caregiver.
         </p>
 
         <section className="mt-12 grid gap-4 sm:grid-cols-2" aria-label="How What Career Fits is intended to be used">
@@ -42,7 +42,7 @@ export default function ForSchoolsPage() {
             <h2 className="mt-3 font-display text-3xl font-bold tracking-[-0.035em]">What we keep, and what we don&apos;t.</h2>
             <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[#405f72]">
               <li>No accounts, no names, no student IDs.</li>
-              <li>We store quiz answers and the result with a random session ID, deleted automatically after {ANONYMOUS_RESULT_RETENTION_DAYS} days.</li>
+              <li>We store quiz answers and the result with a random session ID. Results not linked to an account are deleted automatically after {ANONYMOUS_RESULT_RETENTION_DAYS} days.</li>
               <li>Schools and parents can ask for deletion at info@whatcareerfits.com.</li>
               <li>No selling, no ads, no marketing profiles.</li>
               <li>Under 13: teacher-led use, and no email or personal details.</li>
@@ -107,6 +107,7 @@ export default function ForSchoolsPage() {
               <li>Invite students to compare the result with their lived experience and interests.</li>
               <li>Connect possible directions to courses, activities, informational interviews, or small real-world experiments.</li>
               <li>Keep the result in context: it is a self-report snapshot, not a permanent identity.</li>
+              <li>Junior high students can use the <Link href="/career-quiz-for-13-year-olds">junior high career quiz</Link> page. High school students can use the <Link href="/career-quiz-for-high-school-students">free career quiz for high school students</Link>.</li>
             </ul>
           </article>
           <article className="rounded-3xl border border-[#12263a]/12 bg-[#fff5d8] p-6 sm:p-7">

@@ -1,9 +1,21 @@
 import type { Metadata } from "next";
 import { AppHeader } from "@/components/layout/AppHeader";
+import { HOMEPAGE_FAQS } from "@/lib/homepageFaq";
 import { QUESTION_COUNT } from "@/lib/quiz/quizConfig";
 import { publicPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = publicPageMetadata("/");
+
+const homepageFaqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://whatcareerfits.com/#faq",
+  mainEntity: HOMEPAGE_FAQS.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: { "@type": "Answer", text: item.a },
+  })),
+};
 
 export default function Home() {
   return (
@@ -282,11 +294,21 @@ export default function Home() {
         .final-panel .primary-cta { margin: 0; flex: 0 0 auto; }
 
         .home-footer { padding: 24px 0; border-top: 1px solid rgba(255,255,255,0.08); color: rgba(248,251,255,0.46); font-size: 12px; }
-        .guide-section { padding: 28px 0 8px; background: #f8f3e8; color: #12263a; }
-        .guide-section h2 { margin: 0; font-family: "Space Grotesk", "Space Grotesk Fallback", Arial, sans-serif; font-size: clamp(1.6rem, 3vw, 2.2rem); letter-spacing: -0.04em; }
-        .guide-section p { margin: 8px 0 0; color: #405f72; font-size: 15px; line-height: 1.5; }
+        .guide-section, .after-section, .decide-section, .faq-section { padding: 28px 0 8px; background: #f8f3e8; color: #12263a; }
+        .guide-section h2, .after-section h2, .decide-section h2, .faq-section h2 { margin: 0; font-family: "Space Grotesk", "Space Grotesk Fallback", Arial, sans-serif; font-size: clamp(1.6rem, 3vw, 2.2rem); letter-spacing: -0.04em; }
+        .guide-section p, .after-section p, .decide-section p, .faq-section p { margin: 8px 0 0; color: #405f72; font-size: 15px; line-height: 1.5; }
         .guide-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 0; padding: 0; list-style: none; }
         .guide-links a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; border: 1px solid rgba(18,38,58,.2); background: #fffdf8; color: #12263a; text-decoration: none; font-weight: 800; font-size: 13px; }
+        .after-steps, .decide-check { margin: 16px 0 0; padding-left: 1.2rem; }
+        .after-steps li, .decide-check li { margin: 8px 0; color: #12263a; font-size: 15px; line-height: 1.5; }
+        .decide-table-wrap { overflow-x: auto; margin-top: 16px; }
+        .decide-table { width: 100%; border-collapse: collapse; background: #fffdf8; }
+        .decide-table th, .decide-table td { border: 1px solid rgba(18,38,58,.16); padding: 10px 12px; text-align: left; vertical-align: top; color: #28475d; font-size: 14px; line-height: 1.45; }
+        .decide-table th { color: #12263a; font-weight: 800; background: #f8f3e8; }
+        .faq-list { margin: 16px 0 0; }
+        .faq-list details { margin: 0 0 10px; padding: 12px 14px; border: 1px solid rgba(18,38,58,.16); background: #fffdf8; }
+        .faq-list summary { cursor: pointer; font-weight: 800; color: #12263a; }
+        .home-inline-link { color: #1f5b70; font-weight: 800; }
         .footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 18px; }
         .footer-links { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
         .footer-links a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 0 8px; color: rgba(248,251,255,0.52); text-decoration: none; }
@@ -331,20 +353,25 @@ export default function Home() {
       `}</style>
 
       <AppHeader />
+      <script
+        id="kyr-home-faq-json-ld"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homepageFaqJsonLd).replace(/</g, "\\u003c") }}
+      />
 
       <main>
         <section className="hero-section" aria-labelledby="home-hero-title">
           <div className="home-shell hero-grid">
             <div>
-              <p className="eyebrow">Free career quiz for students</p>
+              <p className="eyebrow">For students and adults</p>
               <h1 id="home-hero-title" className="hero-title">
-                {`Find out what career fits you, in ${QUESTION_COUNT} free questions.`}
+                Free Career Quiz: What Career Fits Me?
               </h1>
               <p className="hero-subtitle">
-                {`A free, ${QUESTION_COUNT}-question career quiz. It looks at how you like to work — Big Five traits, MBTI-style patterns, and DISC work behavior — and suggests directions to explore.`}
+                {`If you're asking “What career is right for me?” or “What career fits me?”, take our free career quiz. Answer ${QUESTION_COUNT} questions about how you like to work or study, with no sign-up or name needed. You'll get a work-style result and career directions to explore.`}
               </p>
               <a className="primary-cta" href="/quiz">Take the free quiz</a>
-              <p className="quiz-facts">{`${QUESTION_COUNT} questions · No account or name needed · `}<a href="/privacy">What we store</a></p>
+              <p className="quiz-facts">{`${QUESTION_COUNT} questions · No timer · No account or name needed · `}<a href="/privacy">What we store</a></p>
             </div>
 
             <aside className="result-preview" aria-label="Example What Career Fits result">
@@ -412,6 +439,62 @@ export default function Home() {
           </div>
         </section>
 
+        <section className="after-section" aria-labelledby="after-title">
+          <div className="home-shell">
+            <h2 id="after-title">{`What happens after you answer the ${QUESTION_COUNT} questions?`}</h2>
+            <ol className="after-steps">
+              <li><strong>Start the quiz.</strong> Open the <a className="home-inline-link" href="/quiz">career quiz</a>. You don't need an account or to enter your name.</li>
+              <li><strong>Answer for a typical week.</strong> Think about your usual schoolwork, projects, or job. There are no right answers.</li>
+              <li><strong>Read your work-style result.</strong> See how your answers relate to focus, decisions, people, and communication.</li>
+              <li><strong>Mark what fits and what doesn't.</strong> You can disagree with any part of the result.</li>
+              <li><strong>Compare two directions.</strong> Look at the daily work, training, and cost of each direction.</li>
+              <li><strong>Try one small thing.</strong> Choose a class, a short project, or a conversation with someone who does that work.</li>
+            </ol>
+          </div>
+        </section>
+
+        <section className="decide-section" aria-labelledby="decide-title">
+          <div className="home-shell">
+            <h2 id="decide-title">How to decide what career is right for me</h2>
+            <p>Start with three things: what you enjoy doing, how you like to work, and what you're willing to learn. What Career Fits focuses on how you like to work. It uses Big Five-informed traits, MBTI-style patterns, and DISC-style work behavior. It is built for reflection and career exploration, not diagnosis, hiring, or predicting your future. Read <a className="home-inline-link" href="/methodology">how the quiz works</a>.</p>
+            <div className="decide-table-wrap">
+              <table className="decide-table">
+                <thead>
+                  <tr>
+                    <th>What you want to understand</th>
+                    <th>A useful next step</th>
+                    <th>What it adds</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>How you like to work or study</td>
+                    <td>Take this work-style career quiz</td>
+                    <td>Preferences to compare with your real experience</td>
+                  </tr>
+                  <tr>
+                    <td>Which kinds of work interest you</td>
+                    <td><a className="home-inline-link" href="https://www.mynextmove.org/explore/ip">O*NET Interest Profiler</a></td>
+                    <td>A separate view based on work interests</td>
+                  </tr>
+                  <tr>
+                    <td>What a specific job involves</td>
+                    <td><a className="home-inline-link" href="https://www.mynextmove.org/">My Next Move</a></td>
+                    <td>Job tasks and training information</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <h2 id="checklist-title" style={{ marginTop: 28 }}>Before you choose a direction</h2>
+            <ul className="decide-check">
+              <li>I marked the parts of my result that sound like me and the parts that don't.</li>
+              <li>I picked two career directions to compare.</li>
+              <li>I checked the training each direction usually requires.</li>
+              <li>I chose one small activity to try.</li>
+            </ul>
+          </div>
+        </section>
+
         <section className="trust-section model-section" aria-labelledby="trust-title">
           <div className="home-shell trust-panel">
             <div>
@@ -432,12 +515,31 @@ export default function Home() {
             <h2 id="guide-title">Guides for a specific question</h2>
             <p>The same free quiz, with a page for the decision in front of you. Each one explains what the quiz can and cannot tell you.</p>
             <ul className="guide-links">
+              <li><a href="/career-quiz-for-13-year-olds">Career quiz for 13 year olds and middle school</a></li>
+              <li><a href="/career-quiz-for-high-school-students">Career quiz for high school students</a></li>
+              <li><a href="/career-quiz-for-teens">Career quiz for teens</a></li>
               <li><a href="/careers/trades-career-quiz">Trades career quiz</a></li>
               <li><a href="/careers/creator-careers-quiz">Creator careers quiz</a></li>
-              <li><a href="/career-quiz-for-teens">Career quiz for teens</a></li>
-              <li><a href="/for-parents">For parents</a></li>
-              <li><a href="/for-counselors">For counselors</a></li>
+              <li><a href="/for-parents">Career quiz guide for parents</a></li>
+              <li><a href="/for-counselors">Career quiz lesson for counselors</a></li>
+              <li><a href="/careers">Browse all career paths</a></li>
             </ul>
+          </div>
+        </section>
+
+        <section className="faq-section" aria-labelledby="home-faq-title">
+          <div className="home-shell">
+            <h2 id="home-faq-title">Free career quiz FAQ</h2>
+            <div className="faq-list">
+              {HOMEPAGE_FAQS.map((item) => (
+                <details key={item.q} open>
+                  <summary>{item.q}</summary>
+                  <p>{item.a}</p>
+                </details>
+              ))}
+            </div>
+            <p>More questions are answered on the <a className="home-inline-link" href="/faq">FAQ page</a>. See the <a className="home-inline-link" href="/privacy">privacy policy</a> and <a className="home-inline-link" href="/student-data">student data page</a> for details.</p>
+            <p><a className="home-inline-link" href="/quiz">Take the free career quiz</a></p>
           </div>
         </section>
 
@@ -468,6 +570,8 @@ export default function Home() {
             <a href="/for-parents">For parents</a>
             <a href="/for-counselors">For counselors</a>
             <a href="/career-quiz-for-teens">Quiz for teens</a>
+            <a href="/career-quiz-for-high-school-students">High school</a>
+            <a href="/career-quiz-for-13-year-olds">Middle school</a>
             <a href="/careers/trades-career-quiz">Trades</a>
             <a href="/careers/creator-careers-quiz">Creators</a>
           </nav>

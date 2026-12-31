@@ -1012,7 +1012,7 @@ export default function QuizPage() {
             <p className="mt-4 max-w-3xl text-sm leading-6 text-white/70 md:text-base md:leading-7">
               What Career Fits turns a short set of answers into one practical result. It blends Big Five
               traits, MBTI-style preference patterns, and DISC-style work behavior so your result is more useful than a
-              single label.
+              single label. Read more about the <a className="underline underline-offset-4" href="/">free career quiz</a> on the homepage.
             </p>
 
             <div className="mt-7 grid gap-3 md:grid-cols-3">
@@ -1053,7 +1053,7 @@ export default function QuizPage() {
                 </details>
                 <details className="rounded-3xl border border-white/10 bg-white/[0.045] p-4">
                   <summary className="cursor-pointer text-sm font-black text-white">Do I need an account to take the career quiz?</summary>
-                  <p className="mt-2 text-sm leading-6 text-white/70">No. You can finish without an account and without your name. Your result is saved with a random session ID and deleted automatically after 30 days.</p>
+                  <p className="mt-2 text-sm leading-6 text-white/70">No. You can finish without an account and without your name. Your result is saved with a random session ID. Results not linked to an account are deleted automatically after 30 days.</p>
                 </details>
                 <details className="rounded-3xl border border-white/10 bg-white/[0.045] p-4">
                   <summary className="cursor-pointer text-sm font-black text-white">Is this quiz a test I can fail, or a diagnosis?</summary>

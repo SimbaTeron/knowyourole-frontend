@@ -4,6 +4,7 @@ import { AppFooter } from "@/components/layout/AppFooter";
 import { AppHeader } from "@/components/layout/AppHeader";
 import { RESULT_FIT_STUDENT_DATA_SENTENCE } from "@/lib/feedback/resultFitCopy";
 import { ANONYMOUS_RESULT_RETENTION_DAYS, DELETION_ON_REQUEST_DAYS } from "@/lib/privacy/retentionPolicy";
+import { ACCOUNT_RETENTION_SENTENCE, RESULT_EMAIL_SENTENCE, STORED_EMAIL_SENTENCE } from "@/lib/privacy/publicPrivacyCopy";
 import { publicPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = publicPageMetadata("/student-data");
@@ -35,7 +36,7 @@ const notStored = [
   "Names, student ID numbers or grades",
   "School name, home address or phone number",
   "Accounts or passwords (none are needed)",
-  "Email addresses, unless someone 13 or older asks for one (see below)",
+  "Email addresses, unless result-email delivery is available and someone asks for a summary (see below)",
 ];
 
 const sectionClass = "rounded-3xl border border-[#12263a]/12 bg-white/75 p-6 shadow-[0_14px_35px_rgba(18,38,58,0.06)] sm:p-7";
@@ -70,7 +71,7 @@ export default function StudentDataPage() {
           <section className={sectionClass}>
             <h2 className={h2Class}>How long we keep it</h2>
             <p className={pClass}>
-              Quiz results are kept for <strong>{OWNER_VALUES.retentionDays} days</strong>, then deleted automatically by a daily cleanup. Because results have no name attached, we use them only to show a result again and to improve the quiz.
+              Quiz results that are not linked to an account are kept for <strong>{OWNER_VALUES.retentionDays} days</strong>, then deleted automatically by a daily cleanup. {ACCOUNT_RETENTION_SENTENCE} Because results have no name attached, we use them only to show a result again and to improve the quiz.
             </p>
           </section>
 
@@ -102,22 +103,21 @@ export default function StudentDataPage() {
             <ul className={`${listClass} text-[#5a451a]`}>
               <li>For grades 6–7 and anyone under 13, we recommend teacher-led use, with an educator in the room.</li>
               <li>Students should not enter any personal information. The quiz never asks for it.</li>
-              <li>Emailing a result is only for people 13 or older. Students under 13 can print or save their result instead.</li>
+              <li>Students under 13 should not enter an email address. They can print or save their result instead.</li>
             </ul>
           </section>
 
           <section className={sectionClass}>
-            <h2 className={h2Class}>Optional results email (13 and older)</h2>
-            <p className={pClass}>
-              This feature is not live yet. When it is, people 13 or older can ask for a one-time copy of their result. We delete that email address after sending. Updates are sent only if someone ticks a box and confirms by email, and we keep that address until they unsubscribe.
-            </p>
+            <h2 className={h2Class}>Optional results email</h2>
+            <p className={pClass}>{RESULT_EMAIL_SENTENCE}</p>
+            <p className={pClass}>{STORED_EMAIL_SENTENCE}</p>
           </section>
 
           <section className={sectionClass}>
             <h2 className={h2Class}>Laws for schools</h2>
             <ul className={listClass}>
               <li><strong>FERPA:</strong> we don&apos;t ask for or receive education records. If a school chooses to give us student records, we would handle them as a &quot;school official&quot; under the school&apos;s direct control, use them only for the school&apos;s purpose, and not share them.</li>
-              <li><strong>COPPA:</strong> the quiz doesn&apos;t ask children for personal information. For students under 13, we rely on teacher-led use and don&apos;t collect email addresses.</li>
+              <li><strong>COPPA:</strong> the quiz doesn&apos;t ask children for personal information. For students under 13, we rely on teacher-led use and ask them not to enter an email address.</li>
               <li><strong>California (SOPIPA and AB 1584):</strong> we follow their core rules: no selling student data, no targeted ads, no marketing profiles, and deletion on a school&apos;s request.</li>
               <li><strong>New York (Education Law 2-d):</strong> New York schools may need a Parents&apos; Bill of Rights and a data privacy agreement. Contact us and we&apos;ll work through your district&apos;s agreement.</li>
             </ul>

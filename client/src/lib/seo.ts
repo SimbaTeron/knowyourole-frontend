@@ -22,11 +22,12 @@ export const CONTENT_LAST_UPDATED = "2026-10-16";
 const foundationPages: PublicPage[] = [
   {
     path: "/",
-    title: "Free Career Quiz: What Career Fits Me? | What Career Fits",
+    title: "Free Career Quiz: What Career Is Right for Me?",
     description:
-      `A free ${QUESTION_COUNT}-question career quiz. No account or name needed. See what career fits you, with work-style clues from Big Five, MBTI-style, and DISC signals.`,
+      `Wondering what career is right for me? Take a free ${QUESTION_COUNT}-question career quiz and explore your work style and possible careers. No sign-up needed.`,
     changeFrequency: "weekly",
     priority: 1,
+    lastModified: "2026-12-31",
   },
   {
     path: "/quiz",
